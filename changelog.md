@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [1.4.0] - 2026-12-02
 
 ### Added
 
@@ -36,6 +38,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Fork Ahead** and **Fork Behind**: comparisons between the fork and parent default branches when both branches are known.
   - **Git Submodules**: local `.gitmodules` file when submodules are present.
   - Explicit URLs in other list cells: separate links for each URL.
+- Add Actions Passed, Actions Failed, and their count columns to the table and the CI Triage preset. They use each workflow’s latest completed default-branch run and are available in filters and command variables.
+- Add named filters for clean or dirty working trees, commits to push or pull, upstream sync and divergence, and the presence or absence of an origin remote.
+- Add named filters for failed workflows, open issues and PRs, vulnerability alerts, and dependency updates. Use “not scanned” to find repositories awaiting their first dependency check.
+- Add exact-value pickers for CI conclusions and repository relationship classifications before metadata loads. Status can distinguish a reported Unknown classification from a missing value.
+- Add an “is on” date comparison that matches an entire local calendar day.
+
+### Changed
+
+- Clear the command field by default once a run starts, preserving any edits made during submission. Turn off “Clear the command field after running” in Preferences to keep the submitted command in the field.
+- Rename the Diverged preset to Out of Sync to reflect that it matches repositories with commits to push, pull, or both.
+- Match recognized `github.com` origin URLs in the GitHub preset and the new “is on GitHub” comparison, including SSH remotes. Saved views using the built-in preset adopt the new match automatically.
+- Default new Branch, Package Manager, Version, Latest Release Version, and ID rules to exact matching.
+- Use column-specific labels for yes/no filters, with “is known” and “is unknown” for availability. Git LFS offers “LFS detected” and “no detection result”.
+- Default Author, Contributor, and Maintainer rules to “includes me” and rename the comparison for lists containing only your aliases to “includes only me”.
+- Label the active command-output filter status “queued or running”.
+- Show Remote and ID values as plain text and shorten GitHub links in Forked From and Template From to `owner/repo`.
+
+### Deprecated
+
+- Limit the numeric “is at least” and “is at most” comparisons to existing rules ahead of their planned removal in 2.0. Saved views and presets keep their inclusive thresholds.
+
+### Fixed
+
+- Interpret date-only metadata in local time and clamp rolling month and year windows to valid calendar dates. Rolling windows include both endpoints and exclude future timestamps.
+- Refresh active relative date filters every minute while the workspace is open and ignore intervals outside the representable calendar.
+- Recheck active filters when metadata loading status changes, even if the cell values stay the same.
+- Count each repository once per case-insensitive filter suggestion and hide literal suggestions when entering a regular expression.
+- Restore the newest cached metadata when multiple sources supply the same field and keep links paired with the values they describe.
+- Recognize GitHub clone URLs with a `git+` prefix in repository shortcuts.
+
+### Documentation
+
+- Update the help guide and README for column-specific filter comparisons, the GitHub and Out of Sync presets, identity filters, and local and rolling date comparisons.
+- Document automatic command-field clearing, the preference to turn it off, and how to recall the submitted command with Up.
+- Clarify that the desktop app is supported on macOS and that CI builds, lints, and tests on macOS, Linux, and Windows.
+
+### Maintenance
+
+- Update Electron to `^45.5.0`, Metascope to `^0.13.10`, and Lognow to `^0.8.9`, along with Svelte, SvelteKit, and TanStack Table.
+- Update pnpm to `12.25.1` and Vite to `^8.4.0`, refresh the Svelte build and checking tools, Vitest, and shared lint configuration, and remove the obsolete Knip override.
+- Update the Electron renderer build configuration to use `rolldownOptions`.
+- Update Chagent to `^0.8.0` and configure Electron Builder’s `tagNamePrefix` for `v`-prefixed GitHub release tags.
+- Update the automated dependency-update workflow to `github-action-skill-to-pr` 1.3.1.
+- Fix the Windows CI test for `.gitmodules` links by comparing native file paths.
+- Refactor the internal request, workspace scanning, and column sizing helpers to accept named options and update their tests.
 
 ## [1.3.0] - 2026-11-11
 
@@ -232,4 +279,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.1.0]: https://github.com/kitschpatrol/all-work/compare/v1.0.0...v1.1.0
 [1.2.0]: https://github.com/kitschpatrol/all-work/compare/v1.1.0...v1.2.0
 [1.3.0]: https://github.com/kitschpatrol/all-work/compare/v1.2.0...v1.3.0
-[unreleased]: https://github.com/kitschpatrol/all-work/compare/v1.3.0...HEAD
+[1.4.0]: https://github.com/kitschpatrol/all-work/compare/v1.3.0...v1.4.0
