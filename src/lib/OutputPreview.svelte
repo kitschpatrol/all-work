@@ -3,8 +3,8 @@
 	import { wrapRowText } from './row-text-lines.js'
 
 	/**
-	 * A run's output for one repository in its table cell, with buttons to open
-	 * the full output and, while the command runs, to stop it.
+	 * A run's output for one repository in its table cell, with buttons to open the
+	 * full output and, while the command runs, to stop it.
 	 */
 	const {
 		label,

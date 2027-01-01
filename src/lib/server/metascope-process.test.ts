@@ -10,7 +10,9 @@ beforeAll(async () => {
 	directory = await mkdtemp(path.join(os.tmpdir(), 'all-work-isolation-'))
 	await writeFile(
 		path.join(directory, 'README.md'),
-		'# Heavy fixture\n\n' +
+		// Metascope parses only the text up to the first H1 unless that text
+		// contains a link, so the linked heading forces a full, slow parse.
+		'# [Heavy fixture](https://example.com)\n\n' +
 			'- A [link](https://example.com) with **bold text** and `code`.\n'.repeat(15_000),
 	)
 })

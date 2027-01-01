@@ -3,8 +3,8 @@
 	import { runOutcomes, runProgress } from './table-formatting.js'
 
 	/**
-	 * A run column's header: its number, progress, success and failure counts,
-	 * and command, sorting the column on click, with stop and remove buttons.
+	 * A run column's header: its number, progress, success and failure counts, and
+	 * command, sorting the column on click, with stop and remove buttons.
 	 */
 	const {
 		number,

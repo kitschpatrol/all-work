@@ -3,10 +3,10 @@
 	import { on } from 'svelte/events'
 
 	/**
-	 * A rule's text value with suggestions from the loaded repositories, listed
-	 * one per line beside how many repositories have each. Unlike command
-	 * completions, nothing is highlighted until an arrow key moves into the list,
-	 * so typing, Return, and Tab behave as in a plain field.
+	 * A rule's text value with suggestions from the loaded repositories, listed one
+	 * per line beside how many repositories have each. Unlike command completions,
+	 * nothing is highlighted until an arrow key moves into the list, so typing,
+	 * Return, and Tab behave as in a plain field.
 	 */
 	const {
 		invalid,

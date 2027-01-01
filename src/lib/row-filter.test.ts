@@ -729,7 +729,7 @@ describe('saved filters', () => {
 	})
 
 	it('limits nesting depth from hand-edited settings', () => {
-		let deep: FilterGroup = all(rule('branch', 'is', 'main'))
+		let deep = all(rule('branch', 'is', 'main'))
 		for (let index = 0; index < 100; index++) {
 			deep = any(deep)
 		}

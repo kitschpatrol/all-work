@@ -11,8 +11,8 @@
 	/**
 	 * Opens preferences and run output: as native windows in the Electron app,
 	 * where the application menu provides the shortcuts, or as dialogs over the
-	 * page in a browser. Tells output windows and dialogs which results sit
-	 * beside theirs in the table, so they can step between them.
+	 * page in a browser. Tells output windows and dialogs which results sit beside
+	 * theirs in the table, so they can step between them.
 	 */
 	const {
 		isElectron,

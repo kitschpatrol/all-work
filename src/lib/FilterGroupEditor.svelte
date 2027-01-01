@@ -8,15 +8,16 @@
 	} from './row-filter.js'
 	import type { CommandRun, Repository } from './workspace.js'
 	import { createRule } from './filter-comparisons.js'
+	// eslint-disable-next-line import/no-self-import -- Svelte 5 components render themselves recursively by importing themselves; `<svelte:self>` is deprecated.
 	import FilterGroupEditor from './FilterGroupEditor.svelte'
 	import FilterRowActions from './FilterRowActions.svelte'
 	import FilterRuleEditor from './FilterRuleEditor.svelte'
 	import { blankRule, isFilterGroup } from './row-filter.js'
 
 	/**
-	 * Edit the rules and nested groups inside one group. Nested groups render
-	 * their own "Any of the following" header and indent their contents; a group
-	 * left empty is removed from its parent.
+	 * Edit the rules and nested groups inside one group. Nested groups render their
+	 * own "Any of the following" header and indent their contents; a group left
+	 * empty is removed from its parent.
 	 */
 	const {
 		altHeld,
